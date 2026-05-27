@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Daily Muse | Lifestyle & Travel Blog</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #FAFAFA;
+            color: #1A1A1A;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4, .logo {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Loading Animation */
+        .loader-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #FAFAFA;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .loader {
+            text-align: center;
+        }
+
+        .loader-spinner {
+            width: 60px;
+            height: 60px;
+            border: 3px solid #E0E0E0;
+            border-top: 3px solid #FF6B6B;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loader p {
+            font-size: 14px;
+            color: #666;
+            letter-spacing: 2px;
+        }
+
+        .loader-wrapper.hide {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: white;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+            z-index: 1000;
+            padding: 15px 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo i {
+            font-size: 32px;
+            color: #FF6B6B;
+        }
+
+        .logo h2 {
+            font-size: 28px;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #FF6B6B;
+        }
+
+        .logo p {
+            font-size: 9px;
+            color: #888;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            color: #1A1A1A;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #FF6B6B;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .header-icons i {
+            font-size: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+            color: #1A1A1A;
+        }
+
+        .header-icons i:hover {
+            color: #FF6B6B;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        .close-menu {
+            display: none;
+        }
+
+        /* Hero Slider */
+        .hero {
+            margin-top: 80px;
+            padding: 60px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .hero-slider {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .slider-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            height: 500px;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .slide-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+            padding: 40px;
+        }
+
+        .slide-content h2 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .slide-content p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.3);
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            color: white;
+            font-size: 18px;
+            transition: 0.3s;
+            z-index: 10;
+        }
+
+        .slider-btn:hover {
+            background: #FF6B6B;
+        }
+
+        .prev { left: 20px; }
+        .next { right: 20px; }
+
+        .slider-dots {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+        }
+
+        .dot.active {
+            background: #FF6B6B;
+        }
+
+        /* Search Bar Section */
+        .search-section {
+            background: white;
+            padding: 30px 0;
+            border-bottom: 1px solid #EEE;
+        }
+
+        .search-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .search-box {
+            display: flex;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 15px 50px 15px 20px;
+            border: 2px solid #EEE;
+            border-radius: 50px;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #FF6B6B;
+        }
+
+        .search-box button {
+            position: absolute;
+            right: 5px;
+            top: 5px;
+            bottom: 5px;
+            background: #FF6B6B;
+            border: none;
+            padding: 0 20px;
+            border-radius: 50px;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .search-box button:hover {
+            background: #ff5252;
+        }
+
+        /* Tabs Section */
+        .tabs-section {
+            background: #FAFAFA;
+            padding: 40px 0;
+        }
+
+        .tabs-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .tab-btn {
+            padding: 12px 30px;
+            background: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .tab-btn.active {
+            background: #FF6B6B;
+            color: white;
+        }
+
+        /* Blog Grid */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .blog-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: 0.4s;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.5s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .blog-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .blog-content {
+            padding: 25px;
+        }
+
+        .category {
+            display: inline-block;
+            padding: 5px 12px;
+            background: #FF6B6B20;
+            color: #FF6B6B;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .blog-content h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .blog-meta {
+            display: flex;
+            gap: 15px;
+            margin: 15px 0;
+            font-size: 13px;
+            color: #888;
+        }
+
+        .blog-meta i {
+            margin-right: 5px;
+        }
+
+        .read-more {
+            color: #FF6B6B;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: 0.3s;
+        }
+
+        .read-more:hover {
+            gap: 10px;
+        }
+
+        /* Loading More Animation */
+        .load-more {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .load-more-btn {
+            background: transparent;
+            border: 2px solid #FF6B6B;
+            color: #FF6B6B;
+            padding: 12px 40px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .load-more-btn:hover {
+            background: #FF6B6B;
+            color: white;
+        }
+
+        .loading-spinner {
+            display: none;
+            width: 40px;
+            height: 40px;
+            border: 3px solid #E0E0E0;
+            border-top: 3px solid #FF6B6B;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto;
+        }
+
+        /* About Section */
+        .about-section {
+            background: white;
+            padding: 80px 0;
+        }
+
+        .about-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 20px;
+        }
+
+        .about-text h3 {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            line-height: 1.8;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: #F0F0F0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1A1A1A;
+            transition: 0.3s;
+        }
+
+        .social-links a:hover {
+            background: #FF6B6B;
+            color: white;
+        }
+
+        /* Newsletter */
+        .newsletter {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 80px 0;
+            text-align: center;
+            color: white;
+        }
+
+        .newsletter-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .newsletter h3 {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            margin-top: 30px;
+            gap: 10px;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+        }
+
+        .newsletter-form button {
+            background: #FF6B6B;
+            border: none;
+            padding: 0 30px;
+            border-radius: 50px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .newsletter-form button:hover {
+            background: #ff5252;
+        }
+
+        /* Footer */
+        footer {
+            background: #1A1A1A;
+            color: white;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .copyright {
+            font-size: 12px;
+            color: #888;
+            margin-top: 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: -100%;
+                width: 80%;
+                height: 100vh;
+                background: white;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 30px;
+                z-index: 1001;
+                transition: left 0.4s ease;
+            }
+
+            .nav-links.active {
+                left: 0;
+                display: flex;
+            }
+
+            .header-icons {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: block;
+                z-index: 1002;
+            }
+
+            .close-menu {
+                display: block;
+                position: absolute;
+                top: 30px;
+                right: 30px;
+                font-size: 32px;
+                cursor: pointer;
+            }
+
+            .slider-container {
+                height: 350px;
+            }
+
+            .slide-content h2 {
+                font-size: 24px;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .tabs {
+                gap: 10px;
+            }
+
+            .tab-btn {
+                padding: 8px 20px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loading Animation -->
+    <div class="loader-wrapper" id="loader">
+        <div class="loader">
+            <div class="loader-spinner"></div>
+            <p>LOADING FRESH CONTENT...</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-pen-fancy"></i>
+                <div>
+                    <h2>THE DAILY <span>MUSE</span></h2>
+                    <p>Seedwell Investment Limited</p>
+                </div>
+            </div>
+            <div class="mobile-menu" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <div class="close-menu" onclick="toggleMenu()">
+                    <i class="fas fa-times"></i>
+                </div>
+                <li><a href="#home" onclick="closeMenu()">Home</a></li>
+                <li><a href="#blog" onclick="closeMenu()">Blog</a></li>
+                <li><a href="#about" onclick="closeMenu()">About</a></li>
+                <li><a href="#newsletter" onclick="closeMenu()">Subscribe</a></li>
+            </ul>
+            <div class="header-icons">
+                <i class="fas fa-search" onclick="scrollToSearch()"></i>
+                <i class="fas fa-user"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Slider -->
+    <section id="home" class="hero">
+        <div class="hero-slider">
+            <div class="slider-container" id="slider">
+                <div class="slide active">
+                    <img src="https://images.pexels.com/photos/4502714/pexels-photo-4502714.jpeg" alt="Blogger">
+                    <div class="slide-content">
+                        <h2>10 Productivity Tips for Content Creators</h2>
+                        <p>Learn how top bloggers manage their time effectively</p>
+                    </div>
+                </div>
+                <div class="slide">
+                    <img src="https://images.pexels.com/photos/2119237/pexels-photo-2119237.jpeg" alt="Travel">
+                    <div class="slide-content">
+                        <h2>Hidden Gems: Best Travel Destinations 2026</h2>
+                        <p>Discover places off the beaten path</p>
+                    </div>
+                </div>
+                <div class="slide">
+                    <img src="https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg" alt="Food">
+                    <div class="slide-content">
+                        <h2>Healthy Recipes for Busy People</h2>
+                        <p>Delicious meals under 30 minutes</p>
+                    </div>
+                </div>
+                <button class="slider-btn prev" onclick="changeSlide(-1)">❮</button>
+                <button class="slider-btn next" onclick="changeSlide(1)">❯</button>
+                <div class="slider-dots" id="dots"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Bar After Header -->
+    <div class="search-section" id="searchSection">
+        <div class="search-container">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search articles, categories, or keywords...">
+                <button onclick="searchPosts()"><i class="fas fa-search"></i> Search</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabs Section -->
+    <div class="tabs-section">
+        <div class="tabs-container">
+            <div class="tabs">
+                <button class="tab-btn active" data-category="all">All Posts</button>
+                <button class="tab-btn" data-category="lifestyle">Lifestyle</button>
+                <button class="tab-btn" data-category="travel">Travel</button>
+                <button class="tab-btn" data-category="food">Food</button>
+                <button class="tab-btn" data-category="tech">Technology</button>
+            </div>
+
+            <div class="blog-grid" id="blogGrid">
+                <!-- Blog posts will be loaded here -->
+            </div>
+
+            <div class="load-more">
+                <div class="loading-spinner" id="loadSpinner"></div>
+                <button class="load-more-btn" id="loadMoreBtn" onclick="loadMorePosts()">Load More Articles</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="about-grid">
+            <div class="about-image">
+                <img src="https://images.pexels.com/photos/2380794/pexels-photo-2380794.jpeg" alt="Author">
+            </div>
+            <div class="about-text">
+                <h3>Meet Sarah <span style="color:#FF6B6B;">The Creator</span></h3>
+                <p>Welcome to The Daily Muse! I'm Sarah, a lifestyle blogger, content creator, and coffee enthusiast. I started this blog in 2020 to share my passion for writing, travel, and meaningful conversations.</p>
+                <p>Through this platform, I aim to inspire, educate, and connect with like-minded individuals who are on their own journey of self-discovery and growth.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section id="newsletter" class="newsletter">
+        <div class="newsletter-container">
+            <i class="fas fa-envelope" style="font-size: 48px; margin-bottom: 20px;"></i>
+            <h3>Never Miss a Post</h3>
+            <p>Subscribe to our newsletter and get the latest articles delivered straight to your inbox.</p>
+            <form class="newsletter-form" id="newsletterForm">
+                <input type="email" placeholder="Your email address" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="social-icons" style="margin-bottom: 20px;">
+            <a href="#" style="color: white; margin: 0 12px;"><i class="fab fa-facebook"></i></a>
+            <a href="#" style="color: white; margin: 0 12px;"><i class="fab fa-instagram"></i></a>
+            <a href="#" style="color: white; margin: 0 12px;"><i class="fab fa-twitter"></i></a>
+            <a href="#" style="color: white; margin: 0 12px;"><i class="fab fa-pinterest"></i></a>
+        </div>
+        <p>© 2026 The Daily Muse Blog</p>
+        <div class="copyright">Seedwell Investment Limited | Phone: XXX XXX XXX | Email: example@xxx.com | Address: XXX Street, XXX City</div>
+    </footer>
+
+    <script>
+        // Hide loader after page loads
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('loader').classList.add('hide');
+            }, 800);
+        });
+
+        // Blog posts data
+        const posts = [
+            { id: 1, title: "10 Ways to Stay Productive While Working From Home", category: "lifestyle", date: "May 15, 2026", readTime: "5 min read", image: "https://images.pexels.com/photos/4050315/pexels-photo-4050315.jpeg", excerpt: "Discover effective strategies to maintain focus and productivity in your home office..." },
+            { id: 2, title: "Exploring the Hidden Beaches of Southeast Asia", category: "travel", date: "May 12, 2026", readTime: "8 min read", image: "https://images.pexels.com/photos/753626/pexels-photo-753626.jpeg", excerpt: "Join me on an adventure to discover the most beautiful secret beaches in Thailand and Vietnam..." },
+            { id: 3, title: "Quick & Healthy Breakfast Ideas for Mornings", category: "food", date: "May 10, 2026", readTime: "4 min read", image: "https://images.pexels.com/photos/1640774/pexels-photo-1640774.jpeg", excerpt: "Start your day right with these nutritious breakfast recipes that take less than 10 minutes..." },
+            { id: 4, title: "The Future of AI in Content Creation", category: "tech", date: "May 8, 2026", readTime: "6 min read", image: "https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg", excerpt: "How artificial intelligence is changing the way bloggers and creators produce content..." },
+            { id: 5, title: "Minimalist Living: Less is More", category: "lifestyle", date: "May 5, 2026", readTime: "7 min read", image: "https://images.pexels.com/photos/4392272/pexels-photo-4392272.jpeg", excerpt: "Embracing minimalism transformed my life. Here's how you can start your journey..." },
+            { id: 6, title: "A Weekend Guide to Paris on a Budget", category: "travel", date: "May 1, 2026", readTime: "10 min read", image: "https://images.pexels.com/photos/699466/pexels-photo-699466.jpeg", excerpt: "Experience the magic of Paris without breaking the bank. Insider tips inside..." },
+            { id: 7, title: "Delicious Vegan Recipes Everyone Will Love", category: "food", date: "Apr 28, 2026", readTime: "6 min read", image: "https://images.pexels.com/photos/1640772/pexels-photo-1640772.jpeg", excerpt: "You don't have to be vegan to enjoy these mouthwatering plant-based meals..." },
+            { id: 8, title: "Best Laptops for Bloggers in 2026", category: "tech", date: "Apr 25, 2026", readTime: "5 min read", image: "https://images.pexels.com/photos/18105/pexels-photo.jpg", excerpt: "A comprehensive review of the best laptops for content creation and blogging..." }
+        ];
+
+        let currentCategory = "all";
+        let visiblePosts = 6;
+        let isLoading = false;
+
+        function renderPosts() {
+            let filtered = posts;
+            if (currentCategory !== "all") {
+                filtered = posts.filter(p => p.category === currentCategory);
+            }
+            const visible = filtered.slice(0, visiblePosts);
+            const grid = document.getElementById('blogGrid');
+            grid.innerHTML = visible.map(post => `
+                <div class="blog-card" style="animation-delay: ${Math.random() * 0.3}s">
+                    <img src="${post.image}" alt="${post.title}">
+                    <div class="blog-content">
+                        <span class="category">${post.category.toUpperCase()}</span>
+                        <h3>${post.title}</h3>
+                        <div class="blog-meta">
+                            <span><i class="far fa-calendar"></i> ${post.date}</span>
+                            <span><i class="far fa-clock"></i> ${post.readTime}</span>
+                        </div>
+                        <p>${post.excerpt}</p>
+                        <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            `).join('');
+            
+            // Show/hide load more button
+            const loadBtn = document.getElementById('loadMoreBtn');
+            if (visiblePosts >= filtered.length) {
+                loadBtn.style.display = 'none';
+            } else {
+                loadBtn.style.display = 'inline-block';
+            }
+        }
+
+        function loadMorePosts() {
+            if (isLoading) return;
+            isLoading = true;
+            const spinner = document.getElementById('loadSpinner');
+            spinner.style.display = 'block';
+            
+            setTimeout(() => {
+                visiblePosts += 3;
+                renderPosts();
+                spinner.style.display = 'none';
+                isLoading = false;
+            }, 800);
+        }
+
+        // Tab filtering
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                currentCategory = this.dataset.category;
+                visiblePosts = 6;
+                renderPosts();
+            });
+        });
+
+        // Search functionality
+        function searchPosts() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            if (searchTerm === "") {
+                renderPosts();
+                return;
+            }
+            const filtered = posts.filter(p => 
+                p.title.toLowerCase().includes(searchTerm) || 
+                p.category.toLowerCase().includes(searchTerm) ||
+                p.excerpt.toLowerCase().includes(searchTerm)
+            );
+            const grid = document.getElementById('blogGrid');
+            if (filtered.length === 0) {
+                grid.innerHTML = '<div style="text-align:center; padding:60px;"><i class="fas fa-search" style="font-size:48px; color:#ccc;"></i><h3>No posts found</h3><p>Try a different search term</p></div>';
+            } else {
+                grid.innerHTML = filtered.map(post => `
+                    <div class="blog-card">
+                        <img src="${post.image}" alt="${post.title}">
+                        <div class="blog-content">
+                            <span class="category">${post.category.toUpperCase()}</span>
+                            <h3>${post.title}</h3>
+                            <div class="blog-meta">
+                                <span><i class="far fa-calendar"></i> ${post.date}</span>
+                                <span><i class="far fa-clock"></i> ${post.readTime}</span>
+                            </div>
+                            <p>${post.excerpt}</p>
+                            <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Slider functionality
+        let slideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        
+        function showSlide(index) {
+            if (index >= slides.length) slideIndex = 0;
+            if (index < 0) slideIndex = slides.length - 1;
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[slideIndex].classList.add('active');
+            document.querySelectorAll('.dot').forEach((dot, i) => {
+                dot.classList.toggle('active', i === slideIndex);
+            });
+        }
+
+        function changeSlide(direction) {
+            slideIndex += direction;
+            showSlide(slideIndex);
+        }
+
+        // Create dots
+        const dotsContainer = document.getElementById('dots');
+        slides.forEach((_, i) => {
+            const dot = document.createElement('div');
+            dot.classList.add('dot');
+            if (i === 0) dot.classList.add('active');
+            dot.onclick = () => { slideIndex = i; showSlide(slideIndex); };
+            dotsContainer.appendChild(dot);
+        });
+
+        // Auto slide
+        setInterval(() => {
+            slideIndex++;
+            showSlide(slideIndex);
+        }, 5000);
+
+        // Navigation functions
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        function closeMenu() {
+            document.getElementById('navLinks').classList.remove('active');
+        }
+
+        function scrollToSearch() {
+            document.getElementById('searchSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                    closeMenu();
+                }
+            });
+        });
+
+        // Newsletter form
+        document.getElementById('newsletterForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for subscribing! You will receive our latest posts.');
+            this.reset();
+        });
+
+        // Initialize
+        renderPosts();
+    </script>
+</body>
+</html>
